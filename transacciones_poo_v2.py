@@ -43,7 +43,7 @@ class TransaccionCredito(TransaccionBase):
 
     # Polimorfismo
     def obtener_informacion(self):
-        return f" [CRÉDITO] Cliente {self.cliente_id} | Deuda incrementada: ${self.monto:,.2f}"
+        return f"💳 [CRÉDITO] Cliente {self.cliente_id} | Deuda incrementada: ${self.monto:,.2f}"
 
 
 class TransaccionDebito(TransaccionBase):
@@ -53,7 +53,7 @@ class TransaccionDebito(TransaccionBase):
 
     # Polimorfismo
     def obtener_informacion(self):
-        return f" [DÉBITO] Cliente {self.cliente_id} | Saldo descontado: ${self.monto:,.2f}"
+        return f"🏦 [DÉBITO] Cliente {self.cliente_id} | Saldo descontado: ${self.monto:,.2f}"
 
 
 # -------------------------------------------------------------
@@ -86,7 +86,7 @@ def leer_y_almacenar_datos(nombre_archivo):
                     except ValueError as e:
                         print(f"[LOG ERROR] Línea omitida. Detalle: {e} en cliente {cliente}")
     except FileNotFoundError:
-        print(f" Error crítico: El archivo '{nombre_archivo}' no existe.")
+        print(f"❌ Error crítico: El archivo '{nombre_archivo}' no existe.")
     
     return lista_transacciones
 
@@ -99,18 +99,18 @@ def guardar_datos_binarios(lista, archivo_destino):
     try:
         with open(archivo_destino, 'wb') as archivo:
             pickle.dump(lista, archivo)
-        print(f" [PICKLE] Registros guardados exitosamente en '{archivo_destino}'.")
+        print(f"💾 [PICKLE] Registros guardados exitosamente en '{archivo_destino}'.")
     except Exception as e:
-        print(f" Error al guardar datos binarios: {e}")
+        print(f"❌ Error al guardar datos binarios: {e}")
 
 def cargar_datos_binarios(archivo_origen):
     try:
         with open(archivo_origen, 'rb') as archivo:
             lista = pickle.load(archivo)
-        print(f"[PICKLE] Datos persistentes cargados desde '{archivo_origen}'.")
+        print(f"📂 [PICKLE] Datos persistentes cargados desde '{archivo_origen}'.")
         return lista
     except FileNotFoundError:
-        print(f"ℹ No hay archivo de persistencia binaria ('{archivo_origen}').")
+        print(f"ℹ️ No hay archivo de persistencia binaria ('{archivo_origen}').")
         return None
 
 # --- PERSISTENCIA TEXTUAL E INTEROPERABLE (JSON) ---
@@ -120,9 +120,9 @@ def guardar_datos_json(lista, archivo_destino):
         lista_dicts = [t.to_dict() for t in lista]
         with open(archivo_destino, 'w', encoding='utf-8') as archivo:
             json.dump(lista_dicts, archivo, indent=4, ensure_ascii=False)
-        print(f" [JSON] Registros exportados exitosamente en '{archivo_destino}'.")
+        print(f"📄 [JSON] Registros exportados exitosamente en '{archivo_destino}'.")
     except Exception as e:
-        print(f" Error al guardar datos en JSON: {e}")
+        print(f"❌ Error al guardar datos en JSON: {e}")
 
 def cargar_datos_json(archivo_origen):
     try:
@@ -139,13 +139,13 @@ def cargar_datos_json(archivo_origen):
             else:
                 lista_objetos.append(TransaccionBase(d["cliente_id"], d["monto"]))
         
-        print(f" [JSON] Datos persistentes cargados desde '{archivo_origen}'.")
+        print(f"📂 [JSON] Datos persistentes cargados desde '{archivo_origen}'.")
         return lista_objetos
     except FileNotFoundError:
-        print(f"ℹ No hay archivo de persistencia JSON ('{archivo_origen}').")
+        print(f"ℹ️ No hay archivo de persistencia JSON ('{archivo_origen}').")
         return None
     except Exception as e:
-        print(f" Error al cargar datos JSON: {e}")
+        print(f"❌ Error al cargar datos JSON: {e}")
         return None
 
 
@@ -184,7 +184,7 @@ def menu_principal():
         try:
             opcion = int(input("Seleccione una opción (1-7): "))
         except ValueError:
-            print("\n Error: Por favor, ingrese un número válido.")
+            print("\n❌ Error: Por favor, ingrese un número válido.")
             continue
 
         if opcion == 1:
@@ -213,7 +213,7 @@ def menu_principal():
 
         elif opcion == 4:
             if not datos_en_memoria:
-                print("\n No hay datos cargados en la RAM. Use las opciones 1, 2 o 3 primero.")
+                print("\n⚠️ No hay datos cargados en la RAM. Use las opciones 1, 2 o 3 primero.")
             else:
                 print(f"\n--- LISTADO DE TRANSACCIONES ({len(datos_en_memoria)}) ---")
                 for t in datos_en_memoria:
@@ -221,7 +221,7 @@ def menu_principal():
 
         elif opcion == 5:
             if not datos_en_memoria:
-                print("\n No hay datos cargados en la RAM.")
+                print("\n⚠️ No hay datos cargados en la RAM.")
             else:
                 tipo_buscado = input("\nIngrese tipo a filtrar (CREDITO o DEBITO): ").strip().upper()
                 if tipo_buscado in ["CREDITO", "DEBITO"]:
@@ -234,16 +234,16 @@ def menu_principal():
 
         elif opcion == 6:
             if not datos_en_memoria:
-                print("\n No hay datos cargados en la RAM.")
+                print("\n⚠️ No hay datos cargados en la RAM.")
             else:
                 total = calcular_monto_total(datos_en_memoria)
-                print(f"\n Monto Total Acumulado Válido: ${total:,.2f}")
+                print(f"\n💰 Monto Total Acumulado Válido: ${total:,.2f}")
 
         elif opcion == 7:
-            print("\n ¡Sistema cerrado con éxito! Que tenga un gran día.")
+            print("\n👋 ¡Sistema cerrado con éxito! Que tenga un gran día.")
             break
         else:
-            print("\n Opción fuera de rango (1-7).")
+            print("\n❌ Opción fuera de rango (1-7).")
 
 if __name__ == "__main__":
     menu_principal()
